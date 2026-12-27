@@ -27,6 +27,7 @@ const BuildFooter = () => {
   return (
     <footer style={{ marginTop: "40px", fontSize: "11px", opacity: 0.3, textAlign: "center" }}>
       {buildTime && `Updated ${formatter.format(new Date(buildTime))}`}
+      <div style={{ marginTop: "4px" }}>We count visits anonymously.</div>
     </footer>
   )
 }

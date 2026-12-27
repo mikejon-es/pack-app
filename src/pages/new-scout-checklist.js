@@ -44,6 +44,7 @@ const NewScoutChecklistPage = ({ data }) => {
             <a
               key={node.id}
               href={node.linkurl}
+              data-track={node.title}
               target={node.linkurl?.startsWith('http') ? "_blank" : "_self"}
               rel="noopener noreferrer"
               style={{
