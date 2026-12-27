@@ -230,9 +230,28 @@
     letter-spacing: 0.4px;
     flex: none;
   }
+  /* ---------- BACK LINK (screen only) ---------- */
+  .app-back{
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: block;
+    padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
+    background: #0C2340;
+    color: #F2A900;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  /* Phones show this page zoomed out, so the link needs to be larger */
+  @media (pointer: coarse){ .app-back{ font-size: 40px; padding-bottom: 24px; padding-top: calc(24px + env(safe-area-inset-top)); } }
+  @media print{ .app-back{ display: none; } }
 </style>
 </head>
 <body>
+<a class="app-back" href="/">← Back to Dashboard</a>
 <div class="sheet">
 
   <header>

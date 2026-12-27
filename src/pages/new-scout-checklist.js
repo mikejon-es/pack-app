@@ -104,7 +104,7 @@ export const Head = () => (
 
 export const query = graphql`
   query {
-    allChecklistLink {
+    allChecklistLink(sort: { position: ASC }) {
       edges {
         node {
           id

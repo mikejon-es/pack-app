@@ -12,6 +12,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       category: String
       linkurl: String
       imageurl: String
+      position: Int
     }
     type ChecklistLink implements Node {
       title: String
@@ -19,6 +20,19 @@ exports.createSchemaCustomization = ({ actions }) => {
       category: String
       linkurl: String
       imageurl: String
+      position: Int
+    }
+    type Den implements Node {
+      den: String
+      grade: String
+      day: String
+      time: String
+      leader: String
+      contact: String
+      logourl: String
+      location: String
+      skip: String
+      position: Int
     }
     type PackEvent implements Node {
       summary: String
@@ -57,7 +71,8 @@ exports.sourceNodes = async ({ actions, createNodeId, createContentDigest }) => 
         description: row.description || "",
         category: row.category || "",
         linkurl: row.linkurl || "",
-        imageurl: row.imageurl || ""
+        imageurl: row.imageurl || "",
+        position: i // Sheet row order; cached builds do not preserve it
       };
 
       const nodeMeta = {
@@ -99,7 +114,8 @@ exports.sourceNodes = async ({ actions, createNodeId, createContentDigest }) => 
         description: row.description || "",
         category: row.category || "",
         linkurl: row.linkurl || "",
-        imageurl: row.imageurl || ""
+        imageurl: row.imageurl || "",
+        position: i // Sheet row order; cached builds do not preserve it
       };
 
       const nodeMeta = {
@@ -120,7 +136,55 @@ exports.sourceNodes = async ({ actions, createNodeId, createContentDigest }) => 
   }
 
   // ==========================================
-  // 3. ICS CALENDAR FETCH CODE
+  // 3. DENS SHEET FETCH CODE
+  // ==========================================
+  const densCsvUrl = "https://docs.google.com/spreadsheets/d/1lDdUvKYQ4SXJ2it3R7N6BK-4cAmqubiug5twFm_aqN8/export?format=csv&gid=680083659";
+  try {
+    const response = await fetch(densCsvUrl);
+    if (!response.ok) throw new Error(`Dens sheet status: ${response.status}`);
+    const text = await response.text();
+
+    // Columns are matched by header name, so they can be reordered in the sheet
+    const records = parse(text, {
+      columns: (header) => header.map((name) => name.trim().toLowerCase()),
+      skip_empty_lines: true,
+      trim: true,
+      relax_column_count: true
+    }).filter((row) => row.den);
+
+    records.forEach((row, i) => {
+      const cleanRow = {
+        den: row.den,
+        grade: row.grade || "",
+        day: row.day || "",
+        time: row.time || "",
+        leader: row.leader || "",
+        contact: row.contact || "",
+        logourl: row.logourl || "",
+        location: row.location || "",
+        skip: row.skip || "",
+        position: i
+      };
+
+      createNode({
+        ...cleanRow,
+        id: createNodeId(`den-${i}`),
+        parent: null,
+        children: [],
+        internal: {
+          type: `Den`,
+          contentDigest: createContentDigest(cleanRow),
+        },
+      });
+    });
+
+    console.log(`Successfully mapped ${records.length} dens.`);
+  } catch (error) {
+    console.error("Failed fetching dens sheet:", error);
+  }
+
+  // ==========================================
+  // 4. ICS CALENDAR FETCH CODE
   // ==========================================
   const icsUrl = "https://api.scouting.org/advancements/events/calendar/65676"; 
   try {

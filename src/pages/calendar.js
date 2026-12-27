@@ -61,6 +61,12 @@ const CalendarPage = ({ data }) => {
           >
             Additional Scouting Events
           </a>
+          <Link
+            to="/den-meetings/"
+            style={{ fontSize: "12px", color: "#F2A900", opacity: 0.9, fontWeight: "600", textDecoration: "underline" }}
+          >
+            Den Meetings
+          </Link>
         </div>
       </header>
 
@@ -74,7 +80,9 @@ const CalendarPage = ({ data }) => {
             return (
               <div 
                 key={node.id}
+                id={`event-${node.id}`}
                 style={{
+                  scrollMarginTop: "calc(16px + env(safe-area-inset-top))",
                   display: "flex",
                   backgroundColor: "rgba(255, 255, 255, 0.06)",
                   borderRadius: "16px",

@@ -188,7 +188,7 @@ export const Head = () => (
 
 export const query = graphql`
   query {
-    allPackLink {
+    allPackLink(sort: { position: ASC }) {
       edges {
         node {
           id
