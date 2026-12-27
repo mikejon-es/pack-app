@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react"
 import { graphql } from "gatsby"
 import BuildFooter from "../components/build-footer"
+import UpcomingEvents from "../components/upcoming-events"
 
 const IndexPage = ({ data }) => {
   const links = data.allPackLink.edges
@@ -61,6 +62,8 @@ const IndexPage = ({ data }) => {
 
       {/* Mobile Feed Container */}
       <main style={{ width: "100%", maxWidth: "420px" }}>
+        <UpcomingEvents events={data.allPackEvent.nodes} />
+
         {links.map(({ node }) => (
           <a 
             key={node.id}
@@ -195,6 +198,14 @@ export const query = graphql`
           linkurl
           imageurl
         }
+      }
+    }
+    allPackEvent(sort: { startDate: ASC }) {
+      nodes {
+        id
+        summary
+        location
+        startDate
       }
     }
   }

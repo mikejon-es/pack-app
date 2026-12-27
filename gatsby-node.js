@@ -20,6 +20,12 @@ exports.createSchemaCustomization = ({ actions }) => {
       linkurl: String
       imageurl: String
     }
+    type PackEvent implements Node {
+      summary: String
+      description: String
+      location: String
+      startDate: Date
+    }
   `;
   createTypes(typeDefs);
 };
